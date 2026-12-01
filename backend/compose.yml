@@ -3,7 +3,7 @@ name: aci
 services:
   db:
     # Note: we need to use the pgvector/pgvector:pg17 image to use the pgvector extension, instead of the official postgres image
-    image: pgvector/pgvector:pg17@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d
+    image: pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U user -d local_db"]
       interval: 1s
@@ -19,7 +19,7 @@ services:
     restart: no
 
   test-db:
-    image: pgvector/pgvector:pg17@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d
+    image: pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U user -d local_db"]
       interval: 1s
